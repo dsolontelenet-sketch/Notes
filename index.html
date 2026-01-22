@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetSTAR Support Documentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .highlight-critical {
+            background: linear-gradient(120deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        
+        .highlight-warning {
+            background: linear-gradient(120deg, #ffd93d 0%, #ffb74d 100%);
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        
+        .highlight-info {
+            background: linear-gradient(120deg, #6dd5ed 0%, #2193b0 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .5;
+            }
+        }
+        
+        .logo-text {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .code-snippet {
+            background: #1e293b;
+            color: #10b981;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header with Logo -->
+    <div class="gradient-bg text-white py-12 px-4 shadow-2xl">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-center mb-6">
+                <div class="bg-white p-4 rounded-2xl shadow-xl mr-4">
+                    <i class="fas fa-shield-alt text-5xl text-purple-600"></i>
+                </div>
+                <div>
+                    <h1 class="logo-text text-white" style="-webkit-text-fill-color: white;">NetSTAR</h1>
+                    <p class="text-xl font-semibold opacity-90">Support Documentation Center</p>
+                </div>
+            </div>
+            <p class="text-center text-lg opacity-90 max-w-2xl mx-auto">
+                Comprehensive guidelines, procedures, and templates for support operations
+            </p>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="max-w-7xl mx-auto px-4 -mt-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-t-4 border-red-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-semibold">Critical Alerts</p>
+                        <p class="text-3xl font-bold text-red-600">LIVE</p>
+                    </div>
+                    <div class="bg-red-100 p-3 rounded-full">
+                        <span class="pulse-dot inline-block w-3 h-3 bg-red-600 rounded-full"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-t-4 border-yellow-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-semibold">VIP Response</p>
+                        <p class="text-3xl font-bold text-yellow-600">10-15m</p>
+                    </div>
+                    <i class="fas fa-clock text-4xl text-yellow-400"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-t-4 border-blue-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-semibold">SLA Standard</p>
+                        <p class="text-3xl font-bold text-blue-600">10min</p>
+                    </div>
+                    <i class="fas fa-stopwatch text-4xl text-blue-400"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-t-4 border-green-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-semibold">Templates</p>
+                        <p class="text-3xl font-bold text-green-600">Ready</p>
+                    </div>
+                    <i class="fas fa-file-alt text-4xl text-green-400"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="max-w-7xl mx-auto px-4 mt-8">
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="relative">
+                <input 
+                    type="text" 
+                    id="searchInput"
+                    placeholder="🔍 Search documentation... (Try: 'VT', 'VIP', 'Jira', 'alert')"
+                    class="w-full px-6 py-4 text-lg border-2 border-gray-200 rounded-full focus:border-purple-500 focus:outline-none focus:ring-4 focus:ring-purple-100 transition"
+                >
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 mt-8">
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="flex flex-wrap border-b">
+                <button onclick="showTab('updates')" class="tab-btn px-6 py-4 font-semibold text-purple-600 border-b-4 border-purple-600 hover:bg-purple-50 transition">
+                    <i class="fas fa-bell mr-2"></i>Recent Updates
+                </button>
+                <button onclick="showTab('security')" class="tab-btn px-6 py-4 font-semibold text-gray-600 hover:text-purple-600 hover:bg-purple-50 transition">
+                    <i class="fas fa-shield-alt mr-2"></i>Security Handling
+                </button>
+                <button onclick="showTab('alerts')" class="tab-btn px-6 py-4 font-semibold text-gray-600 hover:text-purple-600 hover:bg-purple-50 transition">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>System Alerts
+                </button>
+                <button onclick="showTab('sla')" class="tab-btn px-6 py-4 font-semibold text-gray-600 hover:text-purple-600 hover:bg-purple-50 transition">
+                    <i class="fas fa-clock mr-2"></i>SLA & Response
+                </button>
+                <button onclick="showTab('vip')" class="tab-btn px-6 py-4 font-semibold text-gray-600 hover:text-purple-600 hover:bg-purple-50 transition">
+                    <i class="fas fa-star mr-2"></i>VIP Customers
+                </button>
+                <button onclick="showTab('templates')" class="tab-btn px-6 py-4 font-semibold text-gray-600 hover:text-purple-600 hover:bg-purple-50 transition">
+                    <i class="fas fa-file-code mr-2"></i>Templates
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="max-w-7xl mx-auto px-4 py-8 mb-16">
+        
+        <!-- RECENT UPDATES TAB -->
+        <div id="updates" class="tab-content">
+            <!-- Critical VT Update -->
+            <div class="bg-gradient-to-r from-red-500 to-red-700 rounded-xl shadow-2xl p-8 mb-6 text-white">
+                <div class="flex items-start">
+                    <i class="fas fa-exclamation-circle text-6xl mr-6 opacity-80"></i>
+                    <div class="flex-1">
+                        <h2 class="text-3xl font-bold mb-4">🚨 CRITICAL UPDATE - 2026/01/19</h2>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-6 backdrop-blur">
+                            <h3 class="text-2xl font-bold mb-4">NOT ALLOWED TO USE VT</h3>
+                            <ul class="space-y-3 text-lg">
+                                <li class="flex items-start">
+                                    <i class="fas fa-ban text-2xl mr-3 mt-1"></i>
+                                    <span><span class="highlight-critical">We won't check VT</span></span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-ban text-2xl mr-3 mt-1"></i>
+                                    <span><span class="highlight-critical">DO NOT MENTION "VT" or "malicious detection system"</span> (or any wording suggesting VT usage)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-2xl mr-3 mt-1"></i>
+                                    <span><strong>Security category requested by customers</strong> → Give requested security category</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-arrow-right text-2xl mr-3 mt-1"></i>
+                                    <span><strong>URL categorized by InSite</strong> → Forward to Ben</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-users text-2xl mr-3 mt-1"></i>
+                                    <span><strong>Bulk URLs (Security)</strong> → Inform Chiyo Matsumura in Teams</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Updates -->
+            <div class="grid gap-6">
+                <!-- Malicious Detection Proof -->
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-l-4 border-orange-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <i class="fas fa-lock text-orange-500 mr-3"></i>
+                            Malicious Detection Proof Requests
+                        </h3>
+                        <span class="bg-orange-100 text-orange-800 px-4 py-2 rounded-full text-sm font-bold">2025/07/28</span>
+                    </div>
+                    
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mb-4">
+                        <p class="font-semibold text-yellow-800">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            When client asks for proof of positive detection:
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-start">
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-bold mr-3 mt-1">NOT ALLOWED</span>
+                            <p class="text-gray-700">We are <strong>NOT ALLOWED</strong> to provide details (would leak internal information)</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <p class="font-semibold text-gray-800 mb-2">📋 Steps to Follow:</p>
+                            <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                                <li>Inform <span class="highlight-info">Chisato-san</span> about the follow-up email</li>
+                                <li>Forward to <span class="highlight-info">Ben</span></li>
+                                <li>Use provided template response</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 bg-blue-50 border-l-4 border-blue-500 p-4">
+                        <p class="text-blue-800 font-semibold">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            Important Naming Convention:
+                        </p>
+                        <ul class="mt-2 space-y-1 text-blue-700">
+                            <li><strong>"NetSTAR Support"</strong> = External communication (to customers)</li>
+                            <li><strong>"Cebu Team"</strong> = Internal communication (to JP Team, US Team)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- InSite Duplicates -->
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-l-4 border-blue-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <i class="fas fa-link text-blue-500 mr-3"></i>
+                            InSite URL Duplicates (www)
+                        </h3>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-bold">2025/07/08</span>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-5">
+                        <p class="font-bold text-gray-800 mb-3 text-lg">🔗 For URLs with www. duplicates:</p>
+                        <ol class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 flex-shrink-0">1</span>
+                                <span class="text-gray-700 pt-1">Send 1st handling mail to <code class="bg-gray-800 text-green-400 px-2 py-1 rounded">incompass@</code></span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 flex-shrink-0">2</span>
+                                <span class="text-gray-700 pt-1">Update correct category to disputes URL <span class="highlight-warning">without www.</span></span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 flex-shrink-0">3</span>
+                                <span class="text-gray-700 pt-1">Add <span class="highlight-critical">"Deleted"</span> tag to URL with www.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 flex-shrink-0">4</span>
+                                <span class="text-gray-700 pt-1">Reply to customer using template</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="mt-4 bg-red-50 border-l-4 border-red-500 p-4">
+                        <p class="text-red-800 font-bold">
+                            <i class="fas fa-times-circle mr-2"></i>
+                            For inSITE errors: Don't answer, forward to Ben
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bulk URL Handling -->
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-l-4 border-purple-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <i class="fas fa-database text-purple-500 mr-3"></i>
+                            Bulk URL Handling
+                        </h3>
+                        <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-bold">2025/06/25</span>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <!-- Huge Data -->
+                        <div class="bg-red-50 rounded-lg p-5 border-2 border-red-200">
+                            <h4 class="font-bold text-red-800 mb-3 text-lg flex items-center">
+                                <i class="fas fa-database mr-2"></i>
+                                Huge Data Inquiries
+                            </h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fas fa-times-circle text-red-500 mr-2 mt-1"></i>
+                                    <span><span class="highlight-critical">NO</span> 1st response mail needed</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-comments text-blue-500 mr-2 mt-1"></i>
+                                    <span>Report on Teams (URL Support With NS Manager)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-at text-purple-500 mr-2 mt-1"></i>
+                                    <span>Mention <strong>@c.matusmura @王 雪丹</strong></span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-info-circle text-green-500 mr-2 mt-1"></i>
+                                    <span>Include: email title, customer, date/time, URL count</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-hourglass-half text-yellow-500 mr-2 mt-1"></i>
+                                    <span><strong>Wait for instructions</strong></span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Regular Volume -->
+                        <div class="bg-green-50 rounded-lg p-5 border-2 border-green-200">
+                            <h4 class="font-bold text-green-800 mb-3 text-lg flex items-center">
+                                <i class="fas fa-list mr-2"></i>
+                                Regular (100-300 URLs)
+                            </h4>
+                            <ol class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <span class="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-2 flex-shrink-0">1</span>
+                                    <span>Send handling mail/reply</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-2 flex-shrink-0">2</span>
+                                    <span>Categorize file</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-2 flex-shrink-0">3</span>
+                                    <span>Upload to GD</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-2 flex-shrink-0">4</span>
+                                    <span>Send completion notification</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-2 flex-shrink-0">5</span>
+                                    <span>Report to Teams with details</span>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECURITY TAB -->
+        <div id="security" class="tab-content hidden">
+            <div class="bg-gradient-to-r from-red-600 to-orange-600 rounded-xl shadow-2xl p-8 mb-6 text-white">
+                <h2 class="text-3xl font-bold mb-4">
+                    <i class="fas fa-shield-alt mr-3"></i>
+                    Security URL Handling Guidelines
+                </h2>
+                <p class="text-xl opacity-90">Critical rules for processing security-related URLs</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+                <div class="bg-red-100 border-l-4 border-red-600 p-6 mb-6">
+                    <p class="text-red-800 font-bold text-xl mb-2">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>
+                        NEW RULE (2026/01/19):
+                    </p>
+                    <p class="text-red-700 text-lg">
+                        Security category requested by customers → <span class="highlight-critical">Give requested security category</span><br>
+                        <span class="highlight-critical">Do NOT check VT!</span>
+                    </p>
+                </div>
+
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-link text-blue-500 mr-3"></i>
+                    URL Shortening Policy
+                </h3>
+
+                <div class="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-6 mb-6 border-2 border-yellow-300">
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">
+                        ⚠️ Rule A: Do NOT Shorten URLs
+                    </h4>
+                    <p class="text-gray-700 text-lg mb-4">
+                        <strong>Review requested URL as-is and Update/Add</strong>
+                    </p>
+                    <p class="text-red-700 font-bold text-lg">
+                        <i class="fas fa-ban mr-2"></i>
+                        DO NOT MODIFY/SHORTEN the original URL submitted by customer
+                    </p>
+                </div>
+
+                <div class="bg-green-50 rounded-lg p-6 mb-6 border-l-4 border-green-500">
+                    <h4 class="font-bold text-green-800 mb-3 text-lg">
+                        ✅ Case 1: Customer Requests Security Category
+                    </h4>
+                    <div class="bg-white rounded p-4 mb-3">
+                        <p class="text-gray-600 text-sm mb-2">Request:</p>
+                        <code class="bg-gray-800 text-green-400 px-3 py-2 rounded block">sub_domain2.sub_domain1.domain/path1</code>
+                    </div>
+                    <p class="text-green-700 font-semibold">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        Correct: Follow customer's request, add as Security (no VT check needed)
+                    </p>
+                </div>
+
+                <h4 class="text-xl font-bold text-gray-800 mb-4 mt-8">
+                    📏 URL Shortening Rules (Japanese Guidelines)
+                </h4>
+                
+                <div class="space-y-4">
+                    <div class="bg-blue-50 rounded-lg p-4 border-l-4 border-blue-500">
+                        <p class="font-semibold text-blue-900"><strong>A:</strong> できる限り、縮退しない</p>
+                        <p class="text-blue-700 text-sm mt-1">Avoid shortening as much as possible</p>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-4 border-l-4 border-purple-500">
+                        <p class="font-semibold text-purple-900"><strong>B:</strong> 類似URLは何回もエントリーされた場合、最短URLは末尾から2番目の「/」までとします</p>
+                        <p class="text-purple-700 text-sm mt-1">For repeated similar URLs, shortest URL goes to 2nd "/" from the end</p>
+                    </div>
+                    <div class="bg-indigo-50 rounded-lg p-4 border-l-4 border-indigo-500">
+                        <p class="font-semibold text-indigo-900"><strong>C:</strong> エントリーURLのPath 階層<=2の場合、Domainまで縮退しない、Domain+Path1階層は最短URLとします</p>
+                        <p class="text-indigo-700 text-sm mt-1">If path hierarchy <=2, don't shorten to domain; Domain+Path1 is shortest</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 grid md:grid-cols-2 gap-4">
+                    <div class="code-snippet rounded-lg p-4">
+                        <p class="text-yellow-400 font-bold mb-2">Example B:</p>
+                        <p class="text-sm mb-1">Original:</p>
+                        <p class="text-xs mb-3">sb_domain2.sb_domain1.domain/path1/path2/path3/path4/xxxxxx=kskhf.pdf</p>
+                        <p class="text-sm mb-1">Shorten to:</p>
+                        <p class="text-xs text-green-400">sb_domain2.sb_domain1.domain/path1/path2/path3</p>
+                    </div>
+                    <div class="code-snippet rounded-lg p-4">
+                        <p class="text-yellow-400 font-bold mb-2">Example C:</p>
+                        <p class="text-sm mb-1">Original:</p>
+                        <p class="text-xs mb-3">sb_domain2.sb_domain1.domain/path1/xxx.html</p>
+                        <p class="text-sm mb-1">Shorten to:</p>
+                        <p class="text-xs text-green-400">sb_domain2.sb_domain1.domain/path1</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SYSTEM ALERTS TAB -->
+        <div id="alerts" class="tab-content hidden">
+            <div class="bg-gradient-to-r from-red-600 to-pink-600 rounded-xl shadow-2xl p-8 mb-6 text-white">
+                <h2 class="text-3xl font-bold mb-4 flex items-center">
+                    <i class="fas fa-bell mr-3"></i>
+                    System Alert Procedures
+                </h2>
+                <p class="text-xl opacity-90">Critical response protocols for system alerts</p>
+            </div>
+
+            <!-- Alert Routing Table -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
+                <div class="bg-gradient-to-r from-gray-800 to-gray-900 text-white px-6 py-4">
+                    <h3 class="text-2xl font-bold flex items-center">
+                        <i class="fas fa-route mr-3"></i>
+                        Alert Routing & Response Steps
+                    </h3>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-bold text-gray-700">ML Address</th>
+                                <th class="px-6 py-4text-left font-bold text-gray-700">Email Title</th>
+<th class="px-6 py-4 text-left font-bold text-gray-700">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200">
+<tr class="hover:bg-red-50">
+<td class="px-6 py-4">
+<code class="bg-red-100 text-red-800 px-3 py-1 rounded text-sm font-mono">srv_dev@netstar-inc.com</code>
+</td>
+<td class="px-6 py-4">
+<div class="space-y-1">
+<span class="inline-block bg-red-600 text-white px-3 py-1 rounded-full text-xs font-bold">ALARM</span>
+<span class="inline-block bg-red-600 text-white px-3 py-1 rounded-full text-xs font-bold">[NG]</span>
+<span class="inline-block bg-red-600 text-white px-3 py-1 rounded-full text-xs font-bold">[GD Service Alert]</span>
+<span class="inline-block bg-red-600 text-white px-3 py-1 rounded-full text-xs font-bold">CRITICAL</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="bg-yellow-50 rounded-lg p-4 border-l-4 border-yellow-500">
+<p class="font-bold text-yellow-900 mb-3 flex items-center">
+<i class="fas fa-exclamation-triangle mr-2"></i>
+■Urgent System Alert
+</p>
+<ol class="space-y-2 text-sm text-gray-700">
+<li><strong>Step 1:</strong> Teams notification @everyone "Please confirm [email title] sent to [ML name]"</li>
+<li><strong>Step 2:</strong> If no response in <span class="highlight-warning">10 minutes</span>, call members:
+<ul class="ml-6 mt-1 list-disc">
+<li>SDK: 1.@g.gao, 2.@sugawara_ai</li>
+<li>Backend/non-SDK: 1.@a.takada, 2.@sugawara_ai</li>
+</ul>
+</li>
+<li><strong>Step 3:</strong> When connected, inform: "Please confirm Urgent System Alert chat"</li>
+<li><strong>Step 4:</strong> Report in Teams: "I contacted [person's name]" or "Could not connect anyone"</li>
+</ol>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-orange-50">
+<td class="px-6 py-4">
+<code class="bg-orange-100 text-orange-800 px-3 py-1 rounded text-sm font-mono block mb-1">ib@netstar-inc.com</code>
+<code class="bg-orange-100 text-orange-800 px-3 py-1 rounded text-sm font-mono block mb-1">ib-sys@netstar-inc.com</code>
+<code class="bg-orange-100 text-orange-800 px-3 py-1 rounded text-sm font-mono block">jn_incompass_urgent@</code>
+</td>
+<td class="px-6 py-4">
+<span class="inline-block bg-orange-600 text-white px-3 py-1 rounded-full text-xs font-bold">ALARM or [NG]</span>
+</td>
+<td class="px-6 py-4 text-gray-700">
+Same as srv_dev@ procedure
+</td>
+</tr>
+<tr class="hover:bg-blue-50">
+<td class="px-6 py-4">
+<code class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm font-mono">global-alert@netstar-inc.com</code>
+</td>
+<td class="px-6 py-4">
+<span class="inline-block bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold">All Emails</span>
+</td>
+<td class="px-6 py-4">
+<div class="bg-blue-50 rounded p-3">
+<p class="font-semibold text-blue-900 mb-2">Global business service server alerts:</p>
+<ul class="text-sm text-blue-800 space-y-1">
+<li>• AWS: Server status errors, EC2 issues</li>
+<li>• LB: Backend health check failures</li>
+<li>• Site247: External monitoring errors</li>
+</ul>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+        <!-- NOT URGENT Section -->
+        <div class="bg-green-50 rounded-xl shadow-lg p-6 border-l-4 border-green-500">
+            <h3 class="text-xl font-bold text-green-900 mb-4 flex items-center">
+                <i class="fas fa-info-circle mr-3"></i>
+                NOT URGENT - Disregard These Alerts
+            </h3>
+            <div class="grid md:grid-cols-2 gap-3">
+                <div class="bg-white rounded-lg p-4 border border-green-200">
+                    <code class="text-sm text-gray-700">ALARM: "HighBillingAlarm"</code>
+                </div>
+                <div class="bg-white rounded-lg p-4 border border-green-200">
+                    <code class="text-sm text-gray-700">[URLDBchecker][NG] 不正データを削除しました</code>
+                </div>
+                <div class="bg-white rounded-lg p-4 border border-green-200">
+                    <code class="text-sm text-gray-700">ALARM: "all csux slow log notice"</code>
+                </div>
+                <div class="bg-white rounded-lg p-4 border border-green-200">
+                    <code class="text-sm text-gray-700">ALARM: "db_storage_usage_production"</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- WebApp Compass Section -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mt-6 border-l-4 border-purple-500">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fas fa-compass text-purple-500 mr-3"></i>
+                WebApp Compass Alerts
+            </h3>
+            
+            <div class="bg-purple-50 rounded-lg p-5">
+                <p class="font-bold text-purple-900 mb-3">Email Addresses:</p>
+                <div class="space-y-2">
+                    <code class="bg-purple-100 text-purple-800 px-3 py-2 rounded block">webappcompass_support@netstar-inc.com</code>
+                    <code class="bg-purple-100 text-purple-800 px-3 py-2 rounded block">gdata_adm@netstar-inc.com</code> 
+                    <span class="text-sm text-purple-700">(Title: [NG][WAC])</span>
+                </div>
+                
+                <div class="mt-4 bg-white rounded-lg p-4 border-2 border-purple-200">
+                    <p class="font-bold text-purple-900 mb-3">Response Steps:</p>
+                    <ol class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 flex-shrink-0 text-sm">1</span>
+                            <span>Send notification to <strong>@s.wang @junya.mori</strong> in Teams: ■WebAPP Compass_Urgent</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 flex-shrink-0 text-sm">2</span>
+                            <span>If no response in <span class="highlight-warning">1 hour</span>, notify @everyone (no phone call required)</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call Limit Note -->
+        <div class="bg-yellow-50 rounded-xl shadow-lg p-6 mt-6 border-l-4 border-yellow-500">
+            <h4 class="font-bold text-yellow-900 mb-2 flex items-center text-lg">
+                <i class="fas fa-phone-slash mr-2"></i>
+                Important Note on Calling
+            </h4>
+            <p class="text-yellow-800">
+                <strong>Q:</strong> Keep calling until we get connected?<br>
+                <strong>A:</strong> You can stop calling after <span class="highlight-warning">maximum 3 times each list</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- SLA & RESPONSE TAB -->
+    <div id="sla" class="tab-content hidden">
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl shadow-2xl p-8 mb-6 text-white">
+            <h2 class="text-3xl font-bold mb-4 flex items-center">
+                <i class="fas fa-stopwatch mr-3"></i>
+                SLA & First Response Guidelines
+            </h2>
+            <p class="text-xl opacity-90">Response times and procedures for customer inquiries</p>
+        </div>
+
+        <!-- Critical Rules -->
+        <div class="bg-red-50 rounded-xl shadow-lg p-6 mb-6 border-2 border-red-300">
+            <h3 class="text-2xl font-bold text-red-900 mb-4 flex items-center">
+                <i class="fas fa-exclamation-triangle mr-3"></i>
+                CRITICAL: First Response is MANDATORY
+            </h3>
+            <div class="space-y-3">
+                <p class="text-red-800 font-bold text-lg">
+                    <i class="fas fa-times-circle mr-2"></i>
+                    Ignoring emails is a BIG FAULT!
+                </p>
+                <p class="text-red-700">
+                    First response and Teams report is <span class="highlight-critical">REQUIRED</span> for:
+                </p>
+                <ul class="space-y-2 text-red-800 ml-6">
+                    <li class="flex items-start">
+                        <i class="fas fa-check mr-2 mt-1"></i>
+                        <span>System-related inquiries from users</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check mr-2 mt-1"></i>
+                        <span>Forwarded customer emails</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check mr-2 mt-1"></i>
+                        <span>US Team inquiries</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check mr-2 mt-1"></i>
+                        <span>Other NS Team inquiries</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check mr-2 mt-1"></i>
+                        <span>WebAPP Compass system issues</span>
+                    </li>
+                </ul>
+                <div class="bg-white rounded-lg p-4 mt-4">
+                    <p class="text-gray-700 font-semibold">
+                        <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                        If not sure → Ask in Slack or report in Teams immediately!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLA Table -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
+            <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-4">
+                <h3 class="text-2xl font-bold flex items-center">
+                    <i class="fas fa-table mr-3"></i>
+                    SLA Response Times
+                </h3>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-6 py-4 text-left font-bold text-gray-700">ML Address</th>
+                            <th class="px-6 py-4 text-left font-bold text-gray-700">SLA</th>
+                            <th class="px-6 py-4 text-left font-bold text-gray-700">Exceptions</th>
+                            <th class="px-6 py-4 text-left font-bold text-gray-700">Reply To</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-blue-50">
+                            <td class="px-6 py-4">
+                                <code class="bg-blue-100 text-blue-800 px-3 py-1 rounded font-mono text-sm">incompass_support@</code>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="bg-green-500 text-white px-4 py-2 rounded-full font-bold text-lg">10 mins</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm">
+                                    <p class="font-semibold text-gray-700 mb-2">Observe 2-3 hours when:</p>
+                                    <ul class="text-gray-600 space-y-1">
+                                        <li>1. US business hours (M-F)</li>
+                                        <li>2. To: Ben or US member</li>
+                                        <li>3. With/without To: incompass-support@</li>
+                                    </ul>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-sm">
+                                <p class="font-mono text-gray-700">To: Sender</p>
+                                <p class="font-mono text-gray-700">cc: Other recipient + incompass_support@</p>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-orange-50">
+                            <td class="px-6 py-4">
+                                <code class="bg-orange-100 text-orange-800 px-3 py-1 rounded font-mono text-sm">incompass_urgent@</code>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="bg-red-500 text-white px-4 py-2 rounded-full font-bold text-lg">Immediate</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="text-red-700 font-bold">TO ALL EMAIL</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm">
+                                <p class="font-mono text-gray-700">To: Sender</p>
+                                <p class="font-mono text-gray-700">cc: Other recipient + incompass_urgent@</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- First Response Rules -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fas fa-list-check text-green-500 mr-3"></i>
+                First Reply Rules - Always Apply
+            </h3>
+            
+            <div class="space-y-4">
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-5 border-l-4 border-blue-500">
+                    <p class="font-bold text-blue-900 mb-2">
+                        <i class="fas fa-share mr-2"></i>
+                        Even if forwarded by someone in NS → Send 1st response immediately
+                    </p>
+                </div>
+                
+                <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-5 border-l-4 border-purple-500">
+                    <p class="font-bold text-purple-900 mb-2">
+                        <i class="fas fa-at mr-2"></i>
+                        Even if mentions specific name → Send 1st response immediately
+                    </p>
+                </div>
+                
+                <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-5 border-l-4 border-green-500">
+                    <p class="font-bold text-green-900 mb-2">
+                        <i class="fas fa-envelope mr-2"></i>
+                        Even if contains other NS address → Send 1st response immediately
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-yellow-50 rounded-lg p-5 border-2 border-yellow-300">
+                <h4 class="font-bold text-yellow-900 mb-3 text-lg">📋 Template④ Usage</h4>
+                <ul class="space-y-2 text-gray-700">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                        <span>Use Template④ for first reply</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-edit text-blue-500 mr-2 mt-1"></i>
+                        <span>If customer already provided info in Template④ → <strong>Remove that information</strong></span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-file-alt text-purple-500 mr-2 mt-1"></i>
+                        <span>If Template④ not needed → Use "First Reply to customer if Template 4 is not necessary" from Thunderbird Templates</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Jira Rules -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fab fa-jira text-blue-600 mr-3"></i>
+                Jira Ticket Creation Rules
+            </h3>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-blue-50 rounded-lg p-5 border-l-4 border-blue-500">
+                    <h4 class="font-bold text-blue-900 mb-3">📌 Jira Settings</h4>
+                    <ul class="space-y-2 text-gray-700 text-sm">
+                        <li><strong>Assignee:</strong> <span class="highlight-info">Blank</span></li>
+                        <li><strong>Priority:</strong> Usually <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Medium</span></li>
+                        <li><strong>If "Urgent" in title:</strong> <span class="bg-red-100 text-red-800 px-2 py-1 rounded font-bold">HIGH</span></li>
+                    </ul>
+                </div>
+                
+                <div class="bg-purple-50 rounded-lg p-5 border-l-4 border-purple-500">
+                    <h4 class="font-bold text-purple-900 mb-3">📧 Email Addresses</h4>
+                    <div class="space-y-2">
+                        <div>
+                            <p class="text-xs text-gray-600">Reply mail:</p>
+                            <code class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm">review@netstar-inc.com</code>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-600">Jira email:</p>
+                            <code class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm">ns-jira-cebu@cebutele-net.com</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 bg-green-50 rounded-lg p-4 border-l-4 border-green-500">
+                <p class="text-green-800">
+                    <i class="fas fa-link mr-2"></i>
+                    <strong>Jira Link:</strong> 
+                    <a href="https://netstar.atlassian.net/jira/core/projects/SS/board" target="_blank" class="text-blue-600 hover:underline ml-2">
+                        https://netstar.atlassian.net/jira/core/projects/SS/board
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIP TAB -->
+    <div id="vip" class="tab-content hidden">
+        <div class="bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl shadow-2xl p-8 mb-6 text-white">
+            <h2 class="text-3xl font-bold mb-4 flex items-center">
+                <i class="fas fa-star mr-3"></i>
+                VIP Customer Priority Handling
+            </h2>
+            <p class="text-xl opacity-90">Critical response protocols for VIP customers</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-2xl overflow-hidden">
+            <div class="bg-gradient-to-r from-red-600 to-pink-600 text-white px-8 py-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-2xl font-bold flex items-center">
+                        <i class="fas fa-crown mr-3"></i>
+                        Alan Piesse - Telefónica/O2
+                    </h3>
+                    <div class="flex gap-2">
+                        <span class="bg-white text-red-600 px-4 py-2 rounded-full font-bold text-sm">VIP</span>
+                        <span class="bg-yellow-400 text-gray-900 px-4 py-2 rounded-full font-bold text-sm">PRIORITY 1</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border-2 border-blue-200">
+                        <h4 class="font-bold text-blue-900 mb-4 text-lg flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            Contact Information
+                        </h4>
+                        <div class="space-y-3">
+                            <div>
+                                <p class="text-sm text-gray-600">Email:</p>
+                                <code class="bg-blue-100 text-blue-800 px-3 py-2 rounded block mt-1">Alan.Piesse@O2.COM</code>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Company:</p>
+                                <p class="font-bold text-gray-800">Telefónica/O2</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Status:</p>
+                                <p class="font-bold text-red-600">1 of 3 Influencers at O2</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-red-50 to-pink-50 rounded-xl p-6 border-2 border-red-200">
+                        <h4 class="font-bold text-red-900 mb-4 text-lg flex items-center">
+                            <i class="fas fa-tachometer-alt mr-2"></i>
+                            Response Requirements
+                        </h4>
+                        <div class="space-y-4">
+                            <div class="bg-white rounded-lg p-4 border-l-4 border-green-500">
+                                <p class="text-sm text-gray-600 mb-1">Target Response:</p>
+                                <p class="text-3xl font-bold text-green-600">10-15 min</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 border-l-4 border-yellow-500">
+                                <p class="text-sm text-gray-600 mb-1">Maximum Response:</p>
+                                <p class="text-3xl font-bold text-yellow-600">&lt; 30 min</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 border-l-4 border-blue-500">
+                                <p class="text-sm text-gray-600 mb-1">Update Within:</p>
+                                <p class="text-3xl font-bold text-blue-600">1 hour</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-xl p-6 border-2 border-yellow-300">
+                    <h4 class="font-bold text-yellow-900 mb-4 text-lg flex items-center">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Why This Matters
+                    </h4>
+                    <div class="bg-white rounded-lg p-5">
+                        <p class="text-gray-700 text-lg leading-relaxed">
+                            Alan is <strong class="text-red-600">1 of 3 key influencers at O2</strong> who help make the decision on whether to renew our license. 
+                            <span class="highlight-critical">All disputes from Alan = Priority 1</span> and must be handled with utmost urgency and care.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-6 border-l-4 border-purple-500">
+                    <h4 class="font-bold text-purple-900 mb-3 text-lg flex items-center">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>
+                        Critical Notes
+                    </h4>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-bolt text-yellow-500 mr-2 mt-1"></i>
+                            <span>Respond as quickly as possible - <strong>aim for 10-15 minutes</strong></span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-chart-line text-green-500 mr-2 mt-1"></i>
+                            <span>Update within an hour with progress or resolution</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-user-shield text-blue-500 mr-2 mt-1"></i>
+                            <span>Usually response is within 10-15 minutes</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-handshake text-purple-500 mr-2 mt-1"></i>
+                            <span>This is about maintaining the business relationship, not adding pressure</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEMPLATES TAB -->
+    <div id="templates" class="tab-content hidden">
+        <div class="bg-gradient-to-r from-green-600 to-teal-600 rounded-xl shadow-2xl p-8 mb-6 text-white">
+            <h2 class="text-3xl font-bold mb-4 flex items-center">
+                <i class="fas fa-file-code mr-3"></i>
+                Email Templates & Responses
+            </h2>
+            <p class="text-xl opacity-90">Ready-to-use templates for common scenarios</p>
+        </div>
+
+        <div class="space-y-6">
+            <!-- Template 1: Standard Support -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center">
+                        <i class="fas fa-envelope text-blue-500 mr-3"></i>
+                        Standard Support Acknowledgment (incompass_support@)
+                    </h3>
+                    <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-bold">SLA: 10 min</span>
+                </div>
+                <div class="bg-gray-800 rounded-lg p-6 text-green-400 font-mono text-sm overflow-x-auto">
+                    <pre>Thank you for your inquiry.We would like to acknowledge that we have received your request and a ticket has been created.
+A representative will be reviewing your request and will send you a response.
+It would be helpful for smooth investigation of your concern if you can provide additional information or details.
+Thanks for your patience!
+Best Regards,
+NetSTAR Support
+incompass_support@netstar-inc.com</pre>
+</div>
+<button onclick="copyTemplate(this)" class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold transition">
+<i class="fas fa-copy mr-2"></i>Copy Template
+</button>
+</div>
+            <!-- Template 2: Urgent -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center">
+                        <i class="fas fa-exclamation-triangle text-red-500 mr-3"></i>
+                        Urgent Support Acknowledgment (incompass_urgent@)
+                    </h3>
+                    <span class="bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-bold">SLA: Immediate</span>
+                </div>
+                <div class="bg-gray-800 rounded-lg p-6 text-green-400 font-mono text-sm overflow-x-auto">
+                    <pre>This email is to confirm that we have your "urgent" support request.
+The NetSTAR support team has been made aware of the issue and we are now processing the request and will handle per the terms of SLA.
+We appreciate your cooperation,
+NetSTAR Support
+incompass_urgent@netstar-inc.com</pre>
+</div>
+<button onclick="copyTemplate(this)" class="mt-4 bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg font-semibold transition">
+<i class="fas fa-copy mr-2"></i>Copy Template
+</button>
+</div>
+            <!-- Template 3: Ben Internal -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center">
+                        <i class="fas fa-users text-purple-500 mr-3"></i>
+                        Internal Response to Ben
+                    </h3>
+                    <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-bold">Internal Use</span>
+                </div>
+                <div class="bg-gray-800 rounded-lg p-6 text-green-400 font-mono text-sm overflow-x-auto">
+                    <pre>Hi Ben,
+We will inform this issue in Teams.
+Please wait a response from our developers.
+Regards,
+Cebu Team</pre>
+</div>
+<button onclick="copyTemplate(this)" class="mt-4 bg-purple-500 hover:bg-purple-600 text-white px-6 py-2 rounded-lg font-semibold transition">
+<i class="fas fa-copy mr-2"></i>Copy Template
+</button>
+</div>
+            <!-- Template 4: Malicious Detection -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center">
+                        <i class="fas fa-shield-alt text-orange-500 mr-3"></i>
+                        Malicious Detection Details Request
+                    </h3>
+                    <span class="bg-orange-100 text-orange-800 px-4 py-2 rounded-full text-sm font-bold">Security</span>
+                </div>
+                <div class="bg-gray-800 rounded-lg p-6 text-green-400 font-mono text-sm overflow-x-auto">
+                    <pre>Dear Customer,
+We are afraid to say that we are not able to provide the result or summary, however we categorize sites as malicious if there are more than 3 false positives in our malicious defective system.
+We hope this helps.
+Best regards,
+NetSTAR Support
+incompass_support@netstar-inc.com</pre>
+</div>
+<button onclick="copyTemplate(this)" class="mt-4 bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold transition">
+<i class="fas fa-copy mr-2"></i>Copy Template
+</button>
+</div>
+            <!-- Template 5: WCF -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center">
+                        <i class="fas fa-filter text-teal-500 mr-3"></i>
+                        WCF Concern Response
+                    </h3>
+                    <span class="bg-teal-100 text-teal-800 px-4 py-2 rounded-full text-sm font-bold">Microsoft WCF</span>
+                </div>
+                <div class="bg-gray-800 rounded-lg p-6 text-green-400 font-mono text-sm overflow-x-auto">
+                    <pre>Dear [Customer],
+Regarding WCF concern, we will confirm to the person in charge.
+We appreciate your cooperation,
+NetSTAR Support
+incompass_support@netstar-inc.com</pre>
+</div>
+<button onclick="copyTemplate(this)" class="mt-4 bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-lg font-semibold transition">
+<i class="fas fa-copy mr-2"></i>Copy Template
+</button>
+</div>
+            <!-- System Info Requirements -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-server text-indigo-500 mr-3"></i>
+                    System Information Requirements
+                </h3>
+                
+                <div class="bg-indigo-50 rounded-lg p-5 mb-4">
+                    <h4 class="font-bold text-indigo-900 mb-3">Required Information Template:</h4>
+                    <div class="bg-white rounded p-4">
+                        <p class="font-semibold text-gray-800 mb-2">&lt;Environment&gt;</p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1 ml-4">
+                            <li>OS/OPENSSL version information</li>
+                            <li>SDK version/package information</li>
+                            <li>Settings file</li>
+                            <li>Trace log</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 rounded-lg p-5 border-l-4 border-yellow-500">
+                    <p class="font-bold text-yellow-900 mb-2">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>
+                        Caution:
+                    </p>
+                    <p class="text-yellow-800">
+                        For customers using <strong>Cloud version</strong>, remove SDK basic information, configuration file, and trace log from confirmation items.
+                    </p>
+                </div>
+
+                <div class="mt-6 overflow-x-auto">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="border border-gray-300 px-4 py-3 text-left font-bold text-gray-700">Concern</th>
+                                <th class="border border-gray-300 px-4 py-3 text-left font-bold text-gray-700">Command</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm">
+                            <tr class="hover:bg-gray-50">
+                                <td class="border border-gray-300 px-4 py-3 font-semibold">DB version</td>
+                                <td class="border border-gray-300 px-4 py-3">
+                                    <code class="bg-gray-800 text-green-400 px-2 py-1 rounded text-xs">/usr/local/gcf1/bin/gcf1check.sh /usr/local/gcf1/etc/ version</code>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="border border-gray-300 px-4 py-3 font-semibold">OS version</td>
+                                <td class="border border-gray-300 px-4 py-3">
+                                    <code class="bg-gray-800 text-green-400 px-2 py-1 rounded text-xs">$ cat /etc/os-release</code>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="border border-gray-300 px-4 py-3 font-semibold">Memory and Disk</td>
+                                <td class="border border-gray-300 px-4 py-3">
+                                    <code class="bg-gray-800 text-green-400 px-2 py-1 rounded text-xs">$ free -h<br>$ df -h</code>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="border border-gray-300 px-4 py-3 font-semibold">OPENSSL version</td>
+                                <td class="border border-gray-300 px-4 py-3">
+                                    <code class="bg-gray-800 text-green-400 px-2 py-1 rounded text-xs">$ openssl version</code>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="border border-gray-300 px-4 py-3 font-semibold">SDK version</td>
+                                <td class="border border-gray-300 px-4 py-3">
+                                    <code class="bg-gray-800 text-green-400 px-2 py-1 rounded text-xs">/usr/local/gcf1/bin/gcf1tool.sh /usr/local/gcf1/etc/ version</code>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="border border-gray-300 px-4 py-3 font-semibold">SDK package info</td>
+                                <td class="border border-gray-300 px-4 py-3">
+                                    <code class="bg-gray-800 text-green-400 px-2 py-1 rounded text-xs">rpm -qi gcf1-global</code>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="border border-gray-300 px-4 py-3 font-semibold">Crontab setting</td>
+                                <td class="border border-gray-300 px-4 py-3">
+                                    <code class="bg-gray-800 text-green-400 px-2 py-1 rounded text-xs">crontab -l</code>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="bg-gray-800 text-white py-8 mt-16">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <p class="text-lg font-semibold mb-2">NetSTAR Support Documentation</p>
+        <p class="text-gray-400 text-sm">Last Updated: January 22, 2026</p>
+        <p class="text-gray-400 text-sm mt-2">
+            <i class="fas fa-info-circle mr-2"></i>
+            For questions or updates, contact the support team
+        </p>
+    </div>
+</div>
+
+<script>
+    // Tab Switching
+    function showTab(tabName) {
+        // Hide all tabs
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.add('hidden');
+            tab.classList.remove('fade-in');
+        });
+        
+        // Remove active class from all buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('text-purple-600', 'border-b-4', 'border-purple-600');
+            btn.classList.add('text-gray-600');
+        });
+        
+        // Show selected tab
+        const selectedTab = document.getElementById(tabName);
+        selectedTab.classList.remove('hidden');
+        selectedTab.classList.add('fade-in');
+        
+        // Add active class to clicked button
+        event.target.classList.add('text-purple-600', 'border-b-4', 'border-purple-600');
+        event.target.classList.remove('text-gray-600');
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Search Functionality
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const allContent = document.querySelectorAll('.tab-content > div, .update-card, .bg-white');
+        
+        allContent.forEach(element => {
+            const text = element.textContent.toLowerCase();
+            if (text.includes(searchTerm) || searchTerm === '') {
+                element.style.display = '';
+            } else {
+                element.style.display = 'none';
+            }
+        });
+    });
+
+    // Copy Template Function
+    function copyTemplate(button) {
+        const template = button.previousElementSibling.querySelector('pre').textContent;
+        navigator.clipboard.writeText(template).then(() => {
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check mr-2"></i>Copied!';
+            button.classList.add('bg-green-500');
+            button.classList.remove('bg-blue-500', 'bg-red-500', 'bg-purple-500', 'bg-orange-500', 'bg-teal-500');
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('bg-green-500');
+                if (button.parentElement.querySelector('.bg-blue-100')) {
+                    button.classList.add('bg-blue-500');
+                } else if (button.parentElement.querySelector('.bg-red-100')) {
+                    button.classList.add('bg-red-500');
+                } else if (button.parentElement.querySelector('.bg-purple-100')) {
+                    button.classList.add('bg-purple-500');
+                } else if (button.parentElement.querySelector('.bg-orange-100')) {
+                    button.classList.add('bg-orange-500');
+                } else {
+                    button.classList.add('bg-teal-500');
+                }
+            }, 2000);
+        });
+    }
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script> <script>
+        // Quick Reference Modal
+        function openQuickRef() {
+            document.getElementById('quickRefModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuickRef() {
+            document.getElementById('quickRefModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('quickRefModal');
+            if (event.target == modal) {
+                closeQuickRef();
+            }
+        }
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+K for search
+            if (e.ctrlKey && e.key === 'k') {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+            // Ctrl+Q for quick reference
+            if (e.ctrlKey && e.key === 'q') {
+                e.preventDefault();
+                openQuickRef();
+            }
+            // ESC to close modal
+            if (e.key === 'Escape') {
+                closeQuickRef();
+            }
+        });
+
+        // Tab Switching
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+                tab.classList.remove('fade-in');
+            });
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-purple-600', 'border-b-4', 'border-purple-600');
+                btn.classList.add('text-gray-600');
+            });
+            
+            const selectedTab = document.getElementById(tabName);
+            selectedTab.classList.remove('hidden');
+            selectedTab.classList.add('fade-in');
+            
+            event.target.classList.add('text-purple-600', 'border-b-4', 'border-purple-600');
+            event.target.classList.remove('text-gray-600');
+            
+            scrollToTop();
+        }
+
+        // Search Functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const allContent = document.querySelectorAll('.tab-content > div');
+            
+            let hasResults = false;
+            allContent.forEach(element => {
+                const text = element.textContent.toLowerCase();
+                if (text.includes(searchTerm) || searchTerm === '') {
+                    element.style.display = '';
+                    if (searchTerm !== '') hasResults = true;
+                } else {
+                    element.style.display = 'none';
+                }
+            });
+
+            // Show all tabs if searching
+            if (searchTerm !== '') {
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.classList.remove('hidden');
+                });
+            }
+        });
+
+        // Copy Template Function
+        function copyTemplate(button) {
+            const template = button.previousElementSibling.querySelector('pre').textContent;
+            navigator.clipboard.writeText(template).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check mr-2"></i>Copied!';
+                const originalClasses = button.className;
+                button.className = button.className.replace(/bg-\w+-500/g, 'bg-green-500');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.className = originalClasses;
+                }, 2000);
+            }).catch(err => {alert('Failed to copy template');
+        });
+    }
+
+    // Scroll to Top
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Print preparation
+    window.onbeforeprint = function() {
+        // Show all content for printing
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('hidden');
+        });
+    };
+
+    window.onafterprint = function() {
+        // Restore tab visibility
+        document.querySelectorAll('.tab-content').forEach((tab, index) => {
+            if (index !== 0) tab.classList.add('hidden');
+        });
+    };
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Auto-hide floating button on scroll down, show on scroll up
+    let lastScrollTop = 0;
+    const floatingBtn = document.querySelector('.floating-btn');
+    
+    window.addEventListener('scroll', function() {
+        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        if (scrollTop > lastScrollTop && scrollTop > 300) {
+            floatingBtn.style.transform = 'translateY(100px)';
+        } else {
+            floatingBtn.style.transform = 'translateY(0)';
+        }
+        lastScrollTop = scrollTop;
+    }, false);
+</script>
